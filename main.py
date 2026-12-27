@@ -7,18 +7,13 @@ sys.setrecursionlimit(10000)
 
 def solve_one(U, raw_masks):
     full = (1 << U) - 1
-    union_all = 0
+    covered_all = 0
     for m in raw_masks:
-        union_all |= m
-    if union_all != full:
+        covered_all |= m
+    if covered_all != full:
         return -1
-    seen = set()
-    masks = []
-    for m in raw_masks:
-        if m and m not in seen:
-            seen.add(m)
-            masks.append(m)
-    if full in seen:
+    masks = list(dict.fromkeys(m for m in raw_masks if m))
+    if full in masks:
         return 1
     masks.sort(key=lambda m: (-m.bit_count(), m))
     maximal = []
